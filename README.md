@@ -1,8 +1,24 @@
 # Explain and Resolve for Business Central
 
+[![Build](https://github.com/Seewulf/BC-Copilot-Across-Modules/actions/workflows/build.yml/badge.svg)](https://github.com/Seewulf/BC-Copilot-Across-Modules/actions/workflows/build.yml)
+
 Copilot features in Business Central for the finance team of a business that buys and sells stock: the accounts payable clerk who checks purchase invoices, the credit controller who chases overdue customers and the controller who approves the payment run. Business Central computes every figure from its own documents and ledgers, and decides what needs attention. The AI model explains the findings, suggests one action for each from a fixed list and drafts the emails. A person reviews the result and chooses **Keep it** or **Discard**. Until then Business Central saves only a run record: the usage figures, the summary, your note and, for Explain invoice variance, the vendor email text. Findings and customer reminders are saved only when you choose Keep it. Nothing is ever posted, and no email is ever sent: emails are saved as drafts for a person to send.
 
 **Status:** the two v1.0 capabilities are built and covered by automated tests that passed in a sandbox. Version 1.1 adds **Check payment run**, also covered by automated tests that passed in a sandbox. The app is still in development and is not yet on AppSource. All three capabilities are registered as Preview in Copilot & agent capabilities.
+
+## For AL developers: what you can reuse
+
+Everything here is MIT licensed, so you can copy any part of it into your own app.
+
+| Part | Where | What it gives you |
+|---|---|---|
+| Claude API client | `app/src/Chat/EXRClaudeChatClient.Codeunit.al` | A working client in AL. It sends a JSON schema and an effort level, skips thinking blocks, and gives clear messages for a refusal, a cut-off reply, an invalid key, a rate limit or an overload. It reads its settings from the **EXR Setup** table, so point it at your own setup. |
+| Provider interface | `app/src/Chat/EXRChatClient.Interface.al`, `EXRChatProvider.Enum.al` | A way to add another AI provider from your own app: extend the **EXR Chat Provider** enum and implement **EXR Chat Client**, as the mock provider in `test/src` does. Two limits today: your provider has to store its own key, and a run still needs a key saved on the setup page. |
+| Reply checks | `app/src/Engine/EXREngine.Codeunit.al` | The pattern for not trusting a model's reply: a strict schema, a fixed list of actions, one retry, then fail closed. |
+| Evaluation app | `eval/` | A complete example for Microsoft's AI Test Toolkit: 31 scenarios as JSONL, 11 of them with an injected instruction, a scorer in AL, and the raw results of three runs. |
+| Code walkthrough | [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) | One payment line followed through the code, with the weak spots listed. |
+
+To add a capability or a scenario here, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Requirements
 
@@ -321,4 +337,4 @@ Each capability is one codeunit behind the `EXR Capability Handler` interface. T
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Changes are listed in [CHANGELOG.md](CHANGELOG.md), and security problems can be reported as described in [SECURITY.md](SECURITY.md).
