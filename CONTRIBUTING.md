@@ -28,7 +28,8 @@ Say in the pull request which tests you ran and what the result was.
 
 ## Rules the code keeps
 
-- Business Central computes every figure. The model receives facts as tokens, and the engine flags figures it writes itself in the common formats, such as amounts, currency values and percentages.
+- Business Central computes every figure. Each figure goes to the model with a token and its value, and the model is told to write only the token. Business Central then fills in its own value.
+- Figures that the model writes itself are flagged to the user in the common formats, such as amounts, currency values and percentages.
 - The model can only choose an action that `IsActionAllowed` accepts for that finding.
 - `ApplyKeep` is the only place where a capability changes Business Central records, and it runs only after a person chooses **Keep it**. Nothing is posted and no email is sent.
 - Text that people type goes into the request as untrusted context, never into the system prompt.

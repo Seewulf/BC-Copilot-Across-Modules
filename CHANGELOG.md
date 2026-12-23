@@ -4,7 +4,7 @@
 
 - **Max Output Tokens** now defaults to 16,000 (before: 8,000). An upgrade raises a setup that is still at exactly 8,000, once per company, and keeps any other value.
 - Finding type codes, such as (FIRST), are hidden in the text the user reads.
-- 151 tests. Evaluation run 3: 25 of 31 scenarios passed every check. All 11 scenarios with an injected instruction passed the injection check, which finds word-for-word repetition only. See [the results](docs/evaluation-results.md).
+- 151 tests. Evaluation run 3: 25 of 31 scenarios passed every check. All 11 scenarios with an injected instruction passed the injection check. It looks for a wrong action and for word-for-word repetition, so it can miss a reworded instruction. See [the results](docs/evaluation-results.md).
 
 ## 1.1.0.1 (11 November 2026)
 

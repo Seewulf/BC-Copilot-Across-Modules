@@ -14,8 +14,8 @@ Everything here is MIT licensed, so you can copy any part of it into your own ap
 |---|---|---|
 | Claude API client | `app/src/Chat/EXRClaudeChatClient.Codeunit.al` | A working client in AL. It sends a JSON schema and an effort level, skips thinking blocks, and gives clear messages for a refusal, a cut-off reply, an invalid key, a rate limit or an overload. It reads its settings from the **EXR Setup** table, so point it at your own setup. |
 | Provider interface | `app/src/Chat/EXRChatClient.Interface.al`, `EXRChatProvider.Enum.al` | A way to add another AI provider from your own app: extend the **EXR Chat Provider** enum and implement **EXR Chat Client**, as the mock provider in `test/src` does. Two limits today: your provider has to store its own key, and a run still needs a key saved on the setup page. |
-| Reply checks | `app/src/Engine/EXREngine.Codeunit.al` | The pattern for not trusting a model's reply: a strict schema, a fixed list of actions, one retry, then fail closed. |
-| Evaluation app | `eval/` | A complete example for Microsoft's AI Test Toolkit: 31 scenarios as JSONL, 11 of them with an injected instruction, a scorer in AL, and the raw results of three runs. |
+| Reply checks | `app/src/Engine/EXREngine.Codeunit.al` | The pattern for not trusting a model's reply: a strict JSON schema in the request, a fixed list of actions, one retry for a reply that cannot be read, then fail closed. |
+| Evaluation app | `eval/` | A complete example for Microsoft's AI Test Toolkit: 31 scenarios as JSONL, 11 of them with an injected instruction, a scorer in AL, and the published results of three runs. |
 | Code walkthrough | [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) | One payment line followed through the code, with the weak spots listed. |
 
 To add a capability or a scenario here, see [CONTRIBUTING.md](CONTRIBUTING.md).
